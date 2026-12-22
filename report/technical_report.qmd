@@ -8,6 +8,8 @@ format:
     papersize: a4
     geometry: margin=0.75in
     toc: false
+  docx:
+    toc: false
 execute:
   echo: false
   warning: false
@@ -112,9 +114,9 @@ Airbnb prices vary by region, accommodation type and guest capacity. I recommend
 
 # Project Repository
 
-The R scripts, SQL queries, cleaning log, decision log
-and supporting outputs are available in the project
-GitHub repository:
+The R scripts, SQL queries, cleaning log, decision log,
+data dictionary and analytical outputs are available
+in the following GitHub repository:
 
 <https://github.com/uljanach/Airbnb-Analysis>
 
