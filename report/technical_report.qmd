@@ -1,0 +1,147 @@
+---
+title: "Regional Analysis of Airbnb Nightly Prices in Ireland"
+author: "Uljana Ciubarova L00176435"
+date: "2026-12-20"
+format:
+  pdf:
+    fontsize: 10pt
+    papersize: a4
+    geometry: margin=0.75in
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Executive Summary
+
+This project examines advertised Airbnb nightly prices across eight Irish regions to help Fáilte Ireland identify areas requiring closer price monitoring.
+
+Of the original 32,390 listings, 25,247 were retained after cleaning. The South-West had the highest overall median nightly price (€187.33), while the Midlands had the lowest (€151). However, Dublin had the highest median price for entire homes and apartments (€262). Guest capacity also showed a positive association with price.
+
+The results suggest that Fáilte Ireland should compare prices by accommodation type rather than relying only on regional medians. The main limitations are missing prices, particularly in Dublin, and the use of advertised rather than actual booking prices.
+
+# 1. Question and Context
+
+Fáilte Ireland provides tourism research and insights to support the Irish tourism sector (Fáilte Ireland, n.d.). The intended user is its research and insights team, with the aim of identifying regions and accommodation types requiring closer price monitoring.
+
+The research questions are:
+
+1. How do median Airbnb nightly prices vary across Irish regions?
+2. How do prices differ between entire homes and private rooms?
+3. What relationship exists between guest capacity and price?
+
+Following feedback on my proposal, I changed the geographic focus from Local Electoral Areas to eight NUTS 3 regions. I also introduced accommodation-type comparisons and a minimum sample threshold to improve the comparisons.
+
+# 2. Data and Preparation
+
+The dataset was obtained from Inside Airbnb using the Ireland snapshot dated 17 September 2026. It is provided under the Creative Commons Attribution 4.0 licence (Inside Airbnb, 2026).
+
+The original dataset contained 32,390 listings and 96 variables. I selected 11 relevant variables, converted prices to numeric values and checked currency information against available EUR quote prices.
+
+I removed 7,143 listings with missing prices, leaving 25,247 observations. Validation checks found no duplicate listing identifiers or invalid price and capacity values. No joins were required as the analysis used one dataset.
+
+I used DBI and RSQLite to calculate listing counts, mean, minimum and maximum prices by region and accommodation type. A HAVING clause excluded groups with fewer than 30 listings, returning 17 groups.
+
+The cleaning log, decision log, SQL query and R scripts are available in the project repository.
+
+# 3. Methods
+
+During exploratory data analysis, I identified two main issues:
+
+- Prices ranged from €14 to €99,904, with a mean of €248.50 and a median of €179. This informed my decision to use the median instead of the mean.
+- Approximately 22.1% of listings had missing prices. Dublin had the highest missingness at 42.5%, so its results were interpreted with caution.
+
+Grouped median comparisons were used to compare regions and accommodation types. A minimum threshold of 30 listings was selected to reduce the influence of small groups.
+
+Spearman correlation was used to examine the relationship between guest capacity and price because it does not require a linear relationship or normally distributed data.
+
+An alternative method was to compare mean prices, although these were more affected by extreme values.
+
+For sensitivity analysis, I removed 1,704 potential upper outliers priced above €487.75, identified using the interquartile range method. The South-West and Midlands remained the highest and lowest priced regions, but Dublin's median decreased from €178 to €163.
+
+Increasing the minimum sample threshold from 30 to 100 did not change the 16 qualifying groups for entire homes and private rooms. The main findings were therefore reasonably stable.
+
+# 4. Results and Implications
+
+The main KPI was median advertised nightly price in euros.
+
+| Region | Total n | Overall | Entire home (n) | Private room (n) |
+|--------|--------:|--------:|----------------:|-----------------:|
+| Border | 3,386 | €175 | €191 (2,718) | €102 (660) |
+| Dublin | 5,058 | €178 | €262 (2,857) | €111 (2,135) |
+| Mid-East | 2,015 | €175 | €213 (1,377) | €104 (630) |
+| Mid-West | 2,399 | €186 | €216 (1,780) | €110 (611) |
+| Midlands | 735 | €151 | €187 (470) | €107 (264) |
+| South-East | 2,002 | €172 | €197 (1,530) | €102 (468) |
+| South-West | 5,365 | €187 | €217 (3,981) | €119 (1,368) |
+| West | 4,287 | €180 | €220 (3,087) | €113 (1,171) |
+
+*Prices are rounded to the nearest euro. n represents the number of listings.*
+
+**Question 1:** The South-West had the highest overall median price, while the Midlands had the lowest.
+
+**Question 2:** Entire homes were more expensive than private rooms across all eight regions. Dublin ranked fourth overall but first for entire properties. The South-West had the highest private room median.
+
+![Regional prices by accommodation type](../outputs/regional_room_prices.png){width=65%}
+
+The figure shows why comparing similar accommodation types is important when monitoring regional prices.
+
+**Question 3:** Spearman correlation produced a coefficient of 0.676, showing a positive association between guest capacity and price. Properties accommodating two guests had a median price of €126, compared with €301 for eight guests.
+
+The SQL results also showed that the Mid-West had a higher mean price for entire properties (€344.11) than Dublin (€339.53), demonstrating how the choice of summary statistic can affect regional rankings.
+
+These findings suggest that Fáilte Ireland should prioritise Dublin for entire-property price monitoring and the South-West for overall and private room prices.
+
+# 5. Value and Limitations
+
+This analysis provides regional price comparisons that could help Fáilte Ireland identify areas requiring further investigation.
+
+However, advertised prices may differ from actual booking prices. Missing prices may introduce selection bias, particularly in Dublin. The dataset also represents one collection snapshot and does not cover the entire Irish accommodation market.
+
+Other factors, such as amenities and property quality, were not controlled for. The correlation between capacity and price does not establish causation.
+
+Tourists, accommodation providers and tourism organisations could be affected by decisions based on these findings. The results should therefore support further investigation rather than definitive conclusions about affordability.
+
+Future analysis could include multiple collection periods and other accommodation providers.
+
+# 6. Conclusion
+
+Airbnb prices vary by region, accommodation type and guest capacity. I recommend monitoring entire-property prices in Dublin and accommodation prices in the South-West, while investigating missing prices before making stronger conclusions.
+
+# Project Repository
+
+The R scripts, SQL queries, cleaning log, decision log
+and supporting outputs are available in the project
+GitHub repository:
+
+<https://github.com/uljanach/Airbnb-Analysis>
+
+# References
+
+Fáilte Ireland (n.d.) *Research and insights*, available: <https://www.failteireland.ie/Research-Insights.aspx>.
+
+Inside Airbnb (2026) *Get the data: Ireland listings dataset*, snapshot dated 17 September 2026, available: <https://insideairbnb.com/get-the-data/>.
+
+R Core Team (2026) *R: A language and environment for statistical computing*, Vienna: R Foundation for Statistical Computing, available: <https://www.r-project.org/>.
+
+# AI Use Declaration
+
+ChatGPT was used to assist with GitHub commands and presentation preparation.
+
+# Appendix A: Data Dictionary
+
+| Variable | Type | Description |
+|----------|------|-------------|
+| id | Character | Unique listing identifier |
+| region_id | Numeric | Region identifier |
+| region_name | Character | Region name |
+| region_parent_name | Character | Parent region |
+| region_parent_parent_id | Character | Higher-level region identifier |
+| region_parent_parent_name | Character | Higher-level region name |
+| room_type | Character | Accommodation type |
+| accommodates | Numeric | Maximum guest capacity |
+| bedrooms | Numeric | Number of bedrooms |
+| price | Numeric | Advertised nightly price in euros |
+| last_scraped | Date | Date of data collection |

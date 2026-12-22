@@ -1,0 +1,9 @@
+operation,rows_removed,explanation
+Import original dataset,0,Import 32390 listings and 96 variables
+Select relevant variables,0,Retain 11 relevant variables and exclude host information
+Convert price to numeric,0,Remove currency symbols and convert prices to numeric
+Remove missing prices,7143,Listings without prices cannot contribute to price analysis
+Remove invalid prices,0,Nightly prices must be positive
+Remove invalid capacity,0,Guest capacity must be positive
+Check duplicate listing IDs,0,All listing IDs are unique
+Final cleaned dataset,0,Retain 25247 valid listings

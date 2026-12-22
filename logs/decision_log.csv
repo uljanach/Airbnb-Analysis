@@ -1,0 +1,14 @@
+decision,justification
+Use NUTS 3 regions,More appropriate regional scale for tourism analysis
+Identify intended user,Support accommodation price monitoring by Failte Ireland
+Use median as primary KPI,Extreme prices influence the arithmetic mean
+Exclude missing prices,Avoid introducing artificial prices through imputation
+Investigate missing price distribution,Missing prices vary substantially by region and room type
+Use EUR as currency,Available currency metadata and matching nightly quotations support EUR
+Compare accommodation types separately,Reduce the influence of different accommodation compositions
+Minimum sample size of 30,Reduce reliance on small groups
+Retain potential outliers,High prices may represent genuine accommodation listings
+Use Spearman correlation,Price distribution is skewed and contains extreme values
+Test alternative outlier treatment,Assess whether regional conclusions depend on extreme prices
+Test alternative sample size,Check whether increasing the threshold to 100 changes eligible groups
+Use descriptive analysis instead of regression,Grouped comparisons address the research questions without unnecessary model complexity

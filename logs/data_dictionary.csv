@@ -1,0 +1,12 @@
+variable,data_type,description,analytical_use
+id,Character,Unique Airbnb listing identifier,Uniqueness validation
+region_id,Numeric,Local Electoral Area identifier,Geographical identification
+region_name,Character,Local Electoral Area name,Local geographical context
+region_parent_name,Character,Local authority name,Local authority context
+region_parent_parent_id,Character,NUTS 3 region identifier,Regional identification
+region_parent_parent_name,Character,NUTS 3 region name,Primary geographical grouping
+room_type,Character,Accommodation category,Accommodation type comparison
+accommodates,Numeric,Maximum number of guests,Capacity and price analysis
+bedrooms,Numeric,Number of bedrooms,Additional property context
+price,Numeric,Advertised nightly accommodation price in EUR,Primary KPI calculation
+last_scraped,Date,Date the listing was collected,Dataset collection context

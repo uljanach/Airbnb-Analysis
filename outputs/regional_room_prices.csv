@@ -1,0 +1,17 @@
+region_parent_parent_name,room_type,listing_count,median_price
+Border,Entire home/apt,2718,191.24
+Border,Private room,660,102
+Dublin,Entire home/apt,2857,262
+Dublin,Private room,2135,111
+Mid-East,Entire home/apt,1377,213.33
+Mid-East,Private room,630,103.75
+Mid-West,Entire home/apt,1780,215.63
+Mid-West,Private room,611,110
+Midlands,Entire home/apt,470,187.08499999999998
+Midlands,Private room,264,107
+South-East,Entire home/apt,1530,197
+South-East,Private room,468,102.5
+South-West,Entire home/apt,3981,216.75
+South-West,Private room,1368,119
+West,Entire home/apt,3087,220.5
+West,Private room,1171,113
